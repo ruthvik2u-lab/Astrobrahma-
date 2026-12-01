@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astra Muhurtha — Phase 13</title>
+<style>
+:root{--bg:#100d17;--card:#211a2b;--tile:#302438;--gold:#f4d27a;--txt:#f8f1fb;--muted:#c2b5c8;--line:#51445a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:17px system-ui,"Noto Sans Kannada",sans-serif;line-height:1.55}
+header,main{max-width:760px;margin:auto;padding:18px}header h1{color:var(--gold);font-size:26px;margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin:16px 0}
+h2{color:var(--gold);font-size:21px;margin:0 0 16px}label{display:block;color:var(--muted);margin:12px 0 6px}
+input,select{width:100%;padding:14px;border-radius:14px;border:1px solid var(--line);background:#17121d;color:white;font-size:17px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:15px;background:var(--gold);color:#24182a;font-weight:800;font-size:18px;padding:15px;width:100%;margin-top:14px}
+button.secondary{background:var(--tile);color:var(--gold);border:1px solid var(--line);font-size:15px}
+.tile{background:var(--tile);padding:13px 15px;border-radius:14px;margin:9px 0}.k{color:var(--muted);font-size:14px}.v{font-weight:700;font-size:19px;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:13px}.status{padding:12px;border-radius:12px;background:#49351c;color:#ffe4a4;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}header,main{padding:12px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>☀️ Astra Muhurtha — Phase 14</h1><div class="note">Online HTML · ಪಂಚಾಂಗ · ಸೂರ್ಯೋದಯ/ದಿನದ ಕಾಲಗಳು · ಗ್ರಹಸ್ಥಾನಗಳು</div></header>
+<main>
+<section class="card">
+<h2>📍 ದಿನಾಂಕ ಮತ್ತು ಸ್ಥಳ</h2>
+<label>ದಿನಾಂಕ</label><input id="date" type="date">
+<label>ಸ್ಥಳದ ಹೆಸರು</label><input id="place" value="Bengaluru">
+<div class="grid"><div><label>ಅಕ್ಷಾಂಶ</label><input id="lat" type="number" step=".000001" value="12.971600"></div><div><label>ರೇಖಾಂಶ</label><input id="lon" type="number" step=".000001" value="77.594600"></div></div>
+<div class="grid"><div><label>UTC ವ್ಯತ್ಯಾಸ (ಗಂಟೆ)</label><input id="tz" type="number" step=".25" value="5.5"></div><div><label>ಅಯನಾಂಶ</label><select id="ayan"><option value="lahiri">Lahiri (ಸರಳೀಕೃತ)</option><option value="tropical">Tropical</option></select></div></div>
+<button class="secondary" id="gps">ನನ್ನ ಪ್ರಸ್ತುತ ಸ್ಥಳ ಬಳಸಿ (GPS)</button>
+<button id="run">ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ</button><div id="status" class="status">ಖಗೋಳ ಗ್ರಂಥಾಲಯ ಲೋಡ್ ಆಗುತ್ತಿದೆ… Internet ಅಗತ್ಯ.</div>
+</section>
+<section class="card"><h2>🪔 ಪಂಚಾಂಗ ವಿವರಗಳು</h2><div id="panch" class="note">ಲೆಕ್ಕಾಚಾರಕ್ಕೆ ಮೇಲಿನ ಬಟನ್ ಒತ್ತಿರಿ.</div></section>
+<section class="card"><h2>🌅 ಸೂರ್ಯೋದಯ ಮತ್ತು ದಿನದ ಕಾಲಗಳು</h2><div id="sun"></div></section>
+<section class="card"><h2>🪐 ಗ್ರಹಗಳ ನಿರಯಣ ಸ್ಥಾನಗಳು</h2><div id="planets"></div></section>
+<section class="card"><h2>🧪 ಎಂಜಿನ್ ಮತ್ತು ನಿಖರತೆ</h2><div id="diag" class="note">Astronomy Engine ಲೋಡ್ ಸ್ಥಿತಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ.</div><p class="note">ಗ್ರಹಗಳ ಸ್ಥಾನಗಳಿಗೆ Astronomy Engine geocentric ecliptic longitude ಬಳಸಲಾಗುತ್ತದೆ. Lahiri ಅಯನಾಂಶ ಸರಳೀಕೃತ ಅಂದಾಜು. ಸೂರ್ಯೋದಯ/ಸೂರ್ಯಾಸ್ತ ಮತ್ತು ದಿನದ ಕಾಲಗಳು ಸರಳ ಮಾದರಿಯ ಅಂದಾಜುಗಳು. ಅಧಿಕೃತ ಧಾರ್ಮಿಕ ನಿರ್ಧಾರಕ್ಕೆ ಸ್ಥಳೀಯ ಪಂಚಾಂಗದೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ.</p></section>
+<footer>Astra Muhurtha · Phase 14 · GPS guidance · Internet connection required</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), norm=x=>(x%360+360)%360;
+const signs=['ಮೇಷ','ವೃಷಭ','ಮಿಥುನ','ಕರ್ಕಾಟಕ','ಸಿಂಹ','ಕನ್ಯಾ','ತುಲಾ','ವೃಶ್ಚಿಕ','ಧನು','ಮಕರ','ಕುಂಭ','ಮೀನ'];
+const naks=['ಅಶ್ವಿನಿ','ಭರಣಿ','ಕೃತ್ತಿಕೆ','ರೋಹಿಣಿ','ಮೃಗಶಿರ','ಆರ್ದ್ರ','ಪುನರ್ವಸು','ಪುಷ್ಯ','ಆಶ್ಲೇಷ','ಮಖ','ಪೂರ್ವ ಫಲ್ಗುಣಿ','ಉತ್ತರ ಫಲ್ಗುಣಿ','ಹಸ್ತ','ಚಿತ್ರಾ','ಸ್ವಾತಿ','ವಿಶಾಖ','ಅನುರಾಧ','ಜ್ಯೇಷ್ಠ','ಮೂಲ','ಪೂರ್ವಾಷಾಢ','ಉತ್ತರಾಷಾಢ','ಶ್ರವಣ','ಧನಿಷ್ಠ','ಶತಭಿಷ','ಪೂರ್ವಭಾದ್ರ','ಉತ್ತರಭಾದ್ರ','ರೇವತಿ'];
+const yogas=['ವಿಷ್ಕಂಭ','ಪ್ರೀತಿ','ಆಯುಷ್ಮಾನ್','ಸೌಭಾಗ್ಯ','ಶೋಭನ','ಅತಿಗಂಡ','ಸುಕರ್ಮ','ಧೃತಿ','ಶೂಲ','ಗಂಡ','ವೃದ್ಧಿ','ಧ್ರುವ','ವ್ಯಾಘಾತ','ಹರ್ಷಣ','ವಜ್ರ','ಸಿದ್ಧಿ','ವ್ಯತೀಪಾತ','ವರೀಯಾನ್','ಪರಿಘ','ಶಿವ','ಸಿದ್ಧ','ಸಾಧ್ಯ','ಶುಭ','ಶುಕ್ಲ','ಬ್ರಹ್ಮ','ಇಂದ್ರ','ವೈಧೃತಿ'];
+const tithis=['ಪ್ರತಿಪದೆ','ದ್ವಿತೀಯೆ','ತೃತೀಯೆ','ಚತುರ್ಥಿ','ಪಂಚಮಿ','ಷಷ್ಠಿ','ಸಪ್ತಮಿ','ಅಷ್ಟಮಿ','ನವಮಿ','ದಶಮಿ','ಏಕಾದಶಿ','ದ್ವಾದಶಿ','ತ್ರಯೋದಶಿ','ಚತುರ್ದಶಿ','ಪೂರ್ಣಿಮೆ','ಪ್ರತಿಪದೆ','ದ್ವಿತೀಯೆ','ತೃತೀಯೆ','ಚತುರ್ಥಿ','ಪಂಚಮಿ','ಷಷ್ಠಿ','ಸಪ್ತಮಿ','ಅಷ್ಟಮಿ','ನವಮಿ','ದಶಮಿ','ಏಕಾದಶಿ','ದ್ವಾದಶಿ','ತ್ರಯೋದಶಿ','ಚತುರ್ದಶಿ','ಅಮಾವಾಸ್ಯೆ'];
+const kar=['ಕಿಂಸ್ತುಘ್ನ','ಬವ','ಬಾಲವ','ಕೌಲವ','ತೈತಿಲ','ಗರಜ','ವಣಿಜ','ವಿಷ್ಟಿ'];
+const bodies=[['ಸೂರ್ಯ','Sun'],['ಚಂದ್ರ','Moon'],['ಮಂಗಳ','Mars'],['ಬುಧ','Mercury'],['ಗುರು','Jupiter'],['ಶುಕ್ರ','Venus'],['ಶನಿ','Saturn']];
+const tile=(k,v)=>`<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+const dms=x=>{let d=Math.floor(x),m=Math.floor((x-d)*60),s=(((x-d)*60)-m)*60;return `${d}° ${m}' ${s.toFixed(1)}"`};
+const clock=m=>{m=((m%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(Math.floor(m%60)).padStart(2,'0')}`};
+function jd(date){return Astronomy.MakeTime(date).ut;}
+function longitude(body,date){let e=Astronomy.Ecliptic(Astronomy.GeoVector(body,date,true));return norm(e.elon);}
+function ayan(date){let y=date.getUTCFullYear()+((date.getUTCMonth()+.5)/12);return 23.85675+0.013968*(y-2000);}
+function localDateAtNoon(date,tz){let [y,m,d]=date.split('-').map(Number);return new Date(Date.UTC(y,m-1,d,12-tz));}
+function calculate(){
+ try{
+ if(!window.Astronomy)throw Error('Astronomy Engine ಲೋಡ್ ಆಗಿಲ್ಲ. Internet ಸಂಪರ್ಕಿಸಿ ಪುಟವನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.');
+ const ds=$('date').value,lat=Number($('lat').value),lon=Number($('lon').value),tz=Number($('tz').value);
+ if(!ds||!Number.isFinite(lat)||lat < -90||lat>90||!Number.isFinite(lon)||lon < -180||lon>180||!Number.isFinite(tz)||tz < -14||tz>14)throw Error('ದಿನಾಂಕ, ಅಕ್ಷಾಂಶ, ರೇಖಾಂಶ ಮತ್ತು UTC ವ್ಯತ್ಯಾಸ ಸರಿಯಾಗಿ ನಮೂದಿಸಿ.');
+ const dt=localDateAtNoon(ds,tz),offset=$('ayan').value==='lahiri'?ayan(dt):0;
+ const pos={};for(const [kn,en] of bodies)pos[en]=norm(longitude(en,dt)-offset);
+ const sun=pos.Sun,moon=pos.Moon,elong=norm(moon-sun),ti=Math.floor(elong/12),ni=Math.floor(moon/(360/27)),yi=Math.floor(norm(sun+moon)/(360/27)),ki=Math.floor(elong/6);
+ const pak=ti<15?'ಶುಕ್ಲ ಪಕ್ಷ':'ಕೃಷ್ಣ ಪಕ್ಷ';
+ const karana=ki===0?'ಕಿಂಸ್ತುಘ್ನ':ki>=57?['ಶಕುನಿ','ಚತುಷ್ಪಾದ','ನಾಗ'][ki-57]:['ಬವ','ಬಾಲವ','ಕೌಲವ','ತೈತಿಲ','ಗರಜ','ವಣಿಜ','ವಿಷ್ಟಿ'][(ki-1)%7];
+ $('panch').innerHTML=tile('ತಿಥಿ',`${pak} — ${tithis[ti]}`)+tile('ನಕ್ಷತ್ರ',naks[ni])+tile('ಯೋಗ',yogas[yi])+tile('ಕರಣ',karana)+tile('ಚಂದ್ರ ರಾಶಿ',signs[Math.floor(moon/30)])+tile('ಚಂದ್ರ–ಸೂರ್ಯ ಕೋನಾಂತರ',elong.toFixed(4)+'°');
+ // Approximate solar time model: declination and hour angle at local latitude.
+ const day=new Date(ds+'T12:00:00Z'),n=Math.floor((day-Date.UTC(day.getUTCFullYear(),0,0))/86400000);
+ const g=2*Math.PI/365*(n-1),decl=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+ const phi=lat*Math.PI/180,zen=90.833*Math.PI/180,cosH=(Math.cos(zen)/(Math.cos(phi)*Math.cos(decl)))-Math.tan(phi)*Math.tan(decl);
+ if(cosH>=-1&&cosH<=1){const H=Math.acos(cosH)*180/Math.PI*4,solarNoon=720-4*lon+tz*60,rise=solarNoon-H,set=solarNoon+H,daylen=set-rise,part=daylen/8,dow=new Date(ds+'T12:00:00Z').getUTCDay(),rah=[7,1,6,4,5,3,2][dow],yam=[4,3,2,1,0,6,5][dow],gul=[6,5,4,3,2,1,0][dow];
+ $('sun').innerHTML=tile('ಸ್ಥಳ', $('place').value)+tile('ಸೂರ್ಯೋದಯ (ಅಂದಾಜು)',clock(rise))+tile('ಸೂರ್ಯಾಸ್ತ (ಅಂದಾಜು)',clock(set))+tile('ರಾಹುಕಾಲ',`${clock(rise+rah*part)} – ${clock(rise+(rah+1)*part)}`)+tile('ಯಮಗಂಡ',`${clock(rise+yam*part)} – ${clock(rise+(yam+1)*part)}`)+tile('ಗುಳಿಕ ಕಾಲ',`${clock(rise+gul*part)} – ${clock(rise+(gul+1)*part)}`)+tile('ಮಧ್ಯಾಹ್ನ',clock(solarNoon));
+ }else $('sun').innerHTML='<div class="note">ಈ ಸ್ಥಳಕ್ಕೆ ಸರಳ ಸೂರ್ಯೋದಯ ಮಾದರಿ ಅನ್ವಯಿಸುವುದಿಲ್ಲ (ಧ್ರುವ ಪ್ರದೇಶ).</div>';
+ $('planets').innerHTML=bodies.map(([kn,en])=>tile(kn,`${signs[Math.floor(pos[en]/30)]} — ${dms(pos[en]%30)}`)).join('');
+ $('status').textContent='ಲೆಕ್ಕಾಚಾರ ಪೂರ್ಣಗೊಂಡಿದೆ · '+ds+' · '+$('place').value;
+ $('diag').textContent='Astronomy Engine ಯಶಸ್ವಿಯಾಗಿ ಬಳಸಲಾಗಿದೆ. ಗ್ರಹಸ್ಥಾನಗಳು ಆಯ್ದ ಸ್ಥಳೀಯ ಮಧ್ಯಾಹ್ನದ ಸಮೀಪದ ಕ್ಷಣಕ್ಕೆ; Lahiri ಅಯನಾಂಶ ಸರಳೀಕೃತ ಅಂದಾಜು.';
+ }catch(e){$('status').textContent='ದೋಷ: '+e.message;$('diag').textContent='ಲೆಕ್ಕಾಚಾರ ಪೂರ್ಣವಾಗಲಿಲ್ಲ.';}
+}
+$('run').addEventListener('click',calculate);
+$('gps').addEventListener('click',()=>{
+  if(!navigator.geolocation){
+    $('status').textContent='ಈ Browser GPS API ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. Chrome ನಲ್ಲಿ ತೆರೆಯಿರಿ ಅಥವಾ ಅಕ್ಷಾಂಶ/ರೇಖಾಂಶವನ್ನು ಕೈಯಾರೆ ನಮೂದಿಸಿ.';
+    return;
+  }
+  if(!window.isSecureContext){
+    $('status').textContent='GPS ಪಡೆಯಲು ಸುರಕ್ಷಿತ HTTPS ವೆಬ್ ವಿಳಾಸ ಅಥವಾ localhost ಅಗತ್ಯ. ನೀವು content:// ಫೈಲ್‌ನಿಂದ ತೆರೆದಿದ್ದೀರಿ; ಈ ರೀತಿಯಲ್ಲಿ Browser GPS ಅನುಮತಿ ನೀಡದೇ ಇರಬಹುದು. HTTPS ನಲ್ಲಿ ತೆರೆಯಿರಿ. ಈಗಿನ Bengaluru ಸ್ಥಳದ ಅಕ್ಷಾಂಶ/ರೇಖಾಂಶವನ್ನು ಬದಲಾಯಿಸದೆ ಕೈಯಾರೆ ಬಳಸಬಹುದು.';
+    return;
+  }
+  $('status').textContent='ಸ್ಥಳ ಅನುಮತಿ ಕೇಳಲಾಗುತ್ತಿದೆ…';
+  navigator.geolocation.getCurrentPosition(p=>{
+    $('lat').value=p.coords.latitude.toFixed(6);
+    $('lon').value=p.coords.longitude.toFixed(6);
+    $('place').value='ನನ್ನ ಪ್ರಸ್ತುತ ಸ್ಥಳ';
+    $('status').textContent='GPS ಸ್ಥಳ ದೊರೆತಿದೆ (ನಿಖರತೆ ಸುಮಾರು '+Math.round(p.coords.accuracy)+' ಮೀ). ಈಗ ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ ಒತ್ತಿರಿ.';
+  },e=>{
+    const msg = e.code===1 ? 'ಸ್ಥಳ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. Browser Site settings ನಲ್ಲಿ Location ಅನ್ನು Allow ಮಾಡಿ.'
+      : e.code===2 ? 'ಸ್ಥಳ ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ. ಫೋನ್ Location/GPS ಆನ್ ಮಾಡಿ, ಹೊರಾಂಗಣದಲ್ಲಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.'
+      : e.code===3 ? 'GPS ಸಮಯ ಮೀರಿದೆ. Location ಆನ್ ಮಾಡಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.' : e.message;
+    $('status').textContent='GPS ದೋಷ: '+msg;
+  },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+});
+const now=new Date();$('date').value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+if(window.Astronomy){$('status').textContent='Astronomy Engine ಲೋಡ್ ಆಯಿತು. ಲೆಕ್ಕಾಚಾರಕ್ಕೆ ಸಿದ್ಧ.';}else $('status').textContent='Astronomy Engine ಲೋಡ್ ಆಗುತ್ತಿದೆ… Internet ಸಂಪರ್ಕ ಅಗತ್ಯ.';
+</script></body></html>
